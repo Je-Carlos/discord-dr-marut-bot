@@ -1,6 +1,6 @@
 # Dr Marut
 
-Dr Marut é um bot para Discord focado em consulta de regras do Pathfinder 2e. Este repositório contém a base da aplicação: Spring Boot, integração com JDA, PostgreSQL + Flyway, health checks via Actuator, CI e a estrutura inicial de documentação (ADR/specs).
+Dr Marut é um bot para Discord de consulta e explicação de regras para RPG de mesa e TCG. O escopo alvo é multi-sistema (**PF2e**, **D&D 5e 2014/2024** e **Magic: The Gathering**); até o momento, a ingestão de **condições PF2e**, a busca e o comando `/rule` estão implementados. Este repositório contém a base da aplicação: Spring Boot, integração com JDA, PostgreSQL + Flyway, health checks via Actuator, CI e a estrutura inicial de documentação (ADR/specs).
 
 ## Requisitos
 
@@ -56,9 +56,9 @@ docker compose up -d
 2. Exporte as variáveis de ambiente se quiser habilitar o Discord:
 
 ```bash
-set DRMARUT_DISCORD_ENABLED=true
-set DRMARUT_DISCORD_TOKEN=seu-token
-set DRMARUT_DISCORD_GUILD_ID=id-do-seu-servidor
+export DRMARUT_DISCORD_ENABLED=true
+export DRMARUT_DISCORD_TOKEN=seu-token
+export DRMARUT_DISCORD_GUILD_ID=id-do-seu-servidor
 ```
 
 O Discord vem desabilitado por padrão no perfil `local`.
@@ -77,6 +77,16 @@ mvn spring-boot:run
 - Senha: `drmarut`
 - Health check: `http://localhost:8080/actuator/health`
 - Info: `http://localhost:8080/actuator/info`
+
+## Ingestão de regras (PF2e)
+
+Com o submódulo inicializado e o PostgreSQL de pé, importe as condições PF2e (`pf2e-data/packs/pf2e/conditions/*.json`) executando sob o perfil `ingestion`:
+
+```bash
+mvn spring-boot:run -Dspring-boot.run.profiles=local,ingestion
+```
+
+A execução registra uma linha em `rule_import_runs` (com o commit SHA do submódulo) e faz upsert idempotente em `rule_entries` por `(game_system, canonical_key)`. Consulte `docs/runbooks/ingestion.md`.
 
 ## Testes
 
