@@ -10,3 +10,9 @@ Define how Dr Marut imports PF2E JSON data from the local `pf2e-data` source int
 - Parse source JSON deterministically
 - Preserve raw source and source metadata
 - Register sync version information
+
+## Implementation status
+
+- `Pf2eFoundryImporter` reads `packs/pf2e/conditions/*.json` (one JSON per entry), cleans Foundry HTML/`@UUID` markup into `summary_text`, and preserves the raw file in `raw_payload`.
+- Runs are executed via `IngestionRunner` under the `ingestion` profile; source version is the submodule commit SHA.
+- Next packs (`actions`, then `spells`) reuse the same importer contract.
