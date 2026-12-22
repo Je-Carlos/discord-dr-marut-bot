@@ -18,10 +18,12 @@ management:
 info:
   app:
     name: Dr Marut
-    description: Discord rules bot bootstrap for Pathfinder 2e.
+    description: Discord rules lookup bot for tabletop RPGs and TCGs (PF2e imported so far).
 
 drmarut:
   discord:
     enabled: ${DRMARUT_DISCORD_ENABLED:false}
     token: ${DRMARUT_DISCORD_TOKEN:}
     guild-id: ${DRMARUT_DISCORD_GUILD_ID:}
+  ingestion:
+    pf2e-root: ${DRMARUT_INGESTION_PF2E_ROOT:pf2e-data}

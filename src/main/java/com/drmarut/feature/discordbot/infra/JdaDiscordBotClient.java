@@ -13,9 +13,14 @@ final class JdaDiscordBotClient implements DiscordBotClient, DisposableBean {
 
     private final JDA jda;
 
-    JdaDiscordBotClient(DiscordBotProperties properties) {
+    JdaDiscordBotClient(DiscordBotProperties properties, RuleSlashCommandListener listener) {
         log.info("Starting Discord gateway");
-        this.jda = JDABuilder.createDefault(properties.token()).build();
+        JDABuilder builder = JDABuilder.createDefault(properties.token());
+        if (listener != null) {
+            builder.addEventListeners(listener);
+        }
+        builder.addEventListeners(new SlashCommandRegistrar(properties));
+        this.jda = builder.build();
     }
 
     @Override

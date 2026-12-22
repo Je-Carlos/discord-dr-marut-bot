@@ -1,6 +1,7 @@
 package com.drmarut.feature.discordbot.infra;
 
 import com.drmarut.feature.discordbot.application.DiscordBotClient;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
@@ -14,12 +15,13 @@ class DiscordBotConfiguration {
 
     @Bean
     @ConditionalOnProperty(prefix = "drmarut.discord", name = "enabled", havingValue = "true")
-    DiscordBotClient discordBotClient(DiscordBotProperties properties) {
+    DiscordBotClient discordBotClient(DiscordBotProperties properties,
+                                      ObjectProvider<RuleSlashCommandListener> listenerProvider) {
         if (!StringUtils.hasText(properties.token())) {
             throw new IllegalStateException("drmarut.discord.token must be provided when Discord is enabled");
         }
 
-        return new JdaDiscordBotClient(properties);
+        return new JdaDiscordBotClient(properties, listenerProvider.getIfAvailable());
     }
 
     @Bean

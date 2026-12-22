@@ -27,7 +27,9 @@ class DiscordBotConfigurationTest {
     @Test
     void failsFastWhenDiscordIsEnabledWithoutAToken() {
         contextRunner
-                .withPropertyValues("drmarut.discord.enabled=true")
+                // Explicit empty token: CI may provide DRMARUT_DISCORD_TOKEN via the
+                // environment, which relaxed binding would otherwise pick up here.
+                .withPropertyValues("drmarut.discord.enabled=true", "drmarut.discord.token=")
                 .run(context -> {
                     assertThat(context).hasFailed();
                     assertThat(context.getStartupFailure())
